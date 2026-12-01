@@ -5,15 +5,18 @@
 body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
-    background: #f2f5f3;
+    background: #f6f3f8;
     color: #222;
     line-height: 1.5;
 }
 
-/* ---------- header + menu ---------- */
+/* ---------- header + dropdown menu ---------- */
 header {
-    background: #1b7f4b;
+    background: #6a1b9a;
     padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;   /* logo left, menu button right */
+    align-items: center;
 }
 header .logo {
     color: white;
@@ -21,20 +24,45 @@ header .logo {
     font-weight: bold;
     text-decoration: none;
 }
-nav {
-    margin-top: 8px;
-    display: flex;
-    flex-wrap: wrap;           /* menu goes on several lines on small phones */
-    gap: 6px;
+
+/* the menu box (needed so the list can be placed under the button) */
+.menu {
+    position: relative;
 }
-nav a {
+
+/* the "Menu" button */
+.menu summary {
+    list-style: none;                 /* hide the little triangle */
+    cursor: pointer;
     color: white;
-    text-decoration: none;
     background: rgba(255, 255, 255, 0.15);
-    padding: 6px 10px;
+    padding: 8px 14px;
     border-radius: 5px;
+    font-weight: bold;
 }
-nav a:hover { background: rgba(255, 255, 255, 0.35); }
+.menu summary::-webkit-details-marker { display: none; }   /* hide triangle in Safari */
+.menu summary:hover { background: rgba(255, 255, 255, 0.35); }
+
+/* the list of links that drops down */
+.menu nav {
+    position: absolute;
+    right: 0;
+    top: 45px;
+    z-index: 1000;                    /* stay on top of the map */
+    min-width: 200px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+.menu nav a {
+    display: block;                   /* one link per line */
+    padding: 12px 16px;
+    color: #6a1b9a;
+    text-decoration: none;
+    border-bottom: 1px solid #eee;
+}
+.menu nav a:hover { background: #f0e6f6; }
 
 /* ---------- content ---------- */
 main {
@@ -42,12 +70,12 @@ main {
     margin: 0 auto;
     padding: 15px;
 }
-h1 { color: #1b7f4b; }
-a  { color: #1b7f4b; }
+h1 { color: #6a1b9a; }
+a  { color: #6a1b9a; }
 
 .intro { font-size: 1.15em; }
 .small { font-size: 0.9em; color: #666; }
-.big   { font-size: 2em; font-weight: bold; color: #1b7f4b; }
+.big   { font-size: 2em; font-weight: bold; color: #6a1b9a; }
 
 /* ---------- cards ---------- */
 .cards {
@@ -69,8 +97,6 @@ a  { color: #1b7f4b; }
 /* bigger screens: more columns */
 @media (min-width: 700px) {
     .cards { grid-template-columns: 1fr 1fr 1fr; }
-    header { display: flex; justify-content: space-between; align-items: center; }
-    nav    { margin-top: 0; }
 }
 
 /* ---------- tables ---------- */
@@ -85,9 +111,9 @@ th, td {
     border-bottom: 1px solid #ddd;
     text-align: left;
 }
-th { background: #e3f1e9; }
+th { background: #f0e6f6; }
 
-.free { color: #1b7f4b; font-weight: bold; }
+.free { color: #1e8e3e; font-weight: bold; }
 .busy { color: #c0392b; font-weight: bold; }
 
 /* ---------- forms ---------- */
@@ -114,7 +140,7 @@ input, select {
 }
 button, .button {
     display: inline-block;
-    background: #1b7f4b;
+    background: #6a1b9a;
     color: white;
     border: none;
     padding: 10px 16px;
@@ -123,11 +149,18 @@ button, .button {
     cursor: pointer;
     text-decoration: none;
 }
-button:hover, .button:hover { background: #145f38; }
+button:hover, .button:hover { background: #4a148c; }
 
 /* ---------- messages ---------- */
 .error   { background: #fdecea; color: #c0392b; padding: 10px; border-radius: 5px; }
-.success { background: #e3f1e9; color: #1b7f4b; padding: 10px; border-radius: 5px; }
+.success { background: #e6f4ea; color: #1e8e3e; padding: 10px; border-radius: 5px; }
+
+/* ---------- Google map ---------- */
+#map {
+    width: 100%;
+    height: 450px;
+    border-radius: 10px;
+}
 
 /* ---------- footer ---------- */
 footer {

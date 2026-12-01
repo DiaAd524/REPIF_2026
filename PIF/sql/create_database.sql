@@ -768,3 +768,14 @@ UPDATE PIF_User SET PowercellBalance = PowercellBalance - 60 WHERE idUser = 11;
 
 -- 18 users, 6 locations, 9 stations, 19 ports, 159 purchases, 439 activations
 
+-- ======================= 4. MAP COORDINATES ==========================
+ALTER TABLE PIF_Locations
+  ADD Latitude  DECIMAL(9,6) NULL,
+  ADD Longitude DECIMAL(9,6) NULL;
+
+UPDATE PIF_Locations SET Latitude = 49.582600, Longitude = 6.114600 WHERE idLocation = 1;  -- Cloche d'Or
+UPDATE PIF_Locations SET Latitude = 49.626600, Longitude = 6.211500 WHERE idLocation = 2;  -- Lux Airport
+UPDATE PIF_Locations SET Latitude = 49.544700, Longitude = 6.125000 WHERE idLocation = 3;  -- Aire de Berchem
+UPDATE PIF_Locations SET Latitude = 49.502800, Longitude = 5.941500 WHERE idLocation = 4;  -- Naturata Belval
+UPDATE PIF_Locations SET Latitude = 49.600000, Longitude = 6.133500 WHERE idLocation = 5;  -- Gare Centrale
+UPDATE PIF_Locations SET Latitude = 49.504500, Longitude = 5.949000 WHERE idLocation = 6;  -- Maison du Savoir

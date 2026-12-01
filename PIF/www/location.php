@@ -26,6 +26,11 @@ showHeader($location['LocationName']);
 <p><?= safe($location['LocationAddress']) ?></p>
 <p><?= safe($location['LocationDescription']) ?></p>
 
+<?php
+// map with only this location pinpointed (zoom 16 = street level)
+showMap([$location], 16);
+?>
+
 <?php foreach ($stations as $station) {
     // ports of this charging station
     $stmt = $pdo->prepare("SELECT * FROM PIF_Port WHERE idChargingStation = ? ORDER BY PortNumber");
