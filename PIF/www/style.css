@@ -1,0 +1,143 @@
+/* ===== Simple, mobile-first style for Power In the Field ===== */
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f2f5f3;
+    color: #222;
+    line-height: 1.5;
+}
+
+/* ---------- header + menu ---------- */
+header {
+    background: #1b7f4b;
+    padding: 10px 15px;
+}
+header .logo {
+    color: white;
+    font-size: 1.3em;
+    font-weight: bold;
+    text-decoration: none;
+}
+nav {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;           /* menu goes on several lines on small phones */
+    gap: 6px;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 6px 10px;
+    border-radius: 5px;
+}
+nav a:hover { background: rgba(255, 255, 255, 0.35); }
+
+/* ---------- content ---------- */
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 15px;
+}
+h1 { color: #1b7f4b; }
+a  { color: #1b7f4b; }
+
+.intro { font-size: 1.15em; }
+.small { font-size: 0.9em; color: #666; }
+.big   { font-size: 2em; font-weight: bold; color: #1b7f4b; }
+
+/* ---------- cards ---------- */
+.cards {
+    display: grid;
+    grid-template-columns: 1fr;           /* phone: 1 column */
+    gap: 15px;
+}
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    overflow-x: auto;                     /* tables can scroll on small screens */
+}
+.cards .card { margin-bottom: 0; }
+.card h2 { margin-top: 0; }
+
+/* bigger screens: more columns */
+@media (min-width: 700px) {
+    .cards { grid-template-columns: 1fr 1fr 1fr; }
+    header { display: flex; justify-content: space-between; align-items: center; }
+    nav    { margin-top: 0; }
+}
+
+/* ---------- tables ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-bottom: 15px;
+}
+th, td {
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+th { background: #e3f1e9; }
+
+.free { color: #1b7f4b; font-weight: bold; }
+.busy { color: #c0392b; font-weight: bold; }
+
+/* ---------- forms ---------- */
+form {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    max-width: 450px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+form.inline { max-width: none; }
+label {
+    display: block;
+    margin-bottom: 12px;
+}
+input, select {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 4px;
+    font-size: 1em;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+}
+button, .button {
+    display: inline-block;
+    background: #1b7f4b;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    font-size: 1em;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+}
+button:hover, .button:hover { background: #145f38; }
+
+/* ---------- messages ---------- */
+.error   { background: #fdecea; color: #c0392b; padding: 10px; border-radius: 5px; }
+.success { background: #e3f1e9; color: #1b7f4b; padding: 10px; border-radius: 5px; }
+
+/* ---------- footer ---------- */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    font-size: 0.9em;
+}
+
+/* when printing the report: hide menu and buttons */
+@media print {
+    header, footer, form { display: none; }
+}
